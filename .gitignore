@@ -1,0 +1,7 @@
+*.o
+vo
+*.ppm
+*.pgm
+*.jpg
+*.png
+build/
