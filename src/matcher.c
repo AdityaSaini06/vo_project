@@ -53,11 +53,50 @@ BriefDescriptor compute_brief(const Image *image,int row,int col) {
 static int hamming_distance(const BriefDescriptor *a,const BriefDescriptor *b){
     int dist=0;
     for(int i=0;i<4;i++){
-        uint64_t xor=a->bits[i]^b->bits[i];
-        dist+=__builtin_popcountll(xor);
+        uint64_t xorr=a->bits[i]^b->bits[i];
+        dist+=__builtin_popcountll(xorr);
     }
     return dist;
 }
 
+Match *match_features(const BriefDescriptor *a,int na,const BriefDescriptor *b ,int nb,int *num_matches){
+    *num_matches=0;
 
+    Match *temp=malloc(na*sizeof(Match));
+    if(!temp)return NULL;
 
+    for(int i=0;i<na;i++){
+        int best_dist=256;
+        int best_idx=-1;
+        int sec_best_dist=256;
+        for(int j=0;j<nb;j++){
+            int dist=hamming_distance(&a[i],&b[j]);
+            if(dist<best_dist){
+                sec_best_dist=best_dist;
+                best_dist=dist;
+                best_idx=j;
+            }
+            else if(dist<sec_best_dist){
+                sec_best_dist=dist;             
+            }
+        }
+        if(best_idx!=-1 && (float)best_dist/(float)sec_best_dist < 0.75f){
+            temp[*num_matches].idx1=i;
+            temp[*num_matches].idx2=best_idx;
+            temp[*num_matches].hamming_distance=best_dist;
+            (*num_matches)++;
+        }
+
+    }
+    Match *result=malloc(*num_matches*sizeof(Match));
+    if(!result){
+        free(temp);
+        return NULL;    
+    }
+
+    for(int i=0;i<*num_matches;i++){
+        result[i]=temp[i];
+    }
+    free(temp);
+    return result;
+}

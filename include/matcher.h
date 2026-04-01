@@ -13,8 +13,10 @@ typedef struct {
     int idx1; 
     int idx2; 
     int hamming_distance; 
-} Match ;
+} Match;
 
-BriefDescriptor compute_brief(const Image *image,int row,int col);
+BriefDescriptor compute_brief(const Image *image, int row, int col);
+
+Match *match_features(const BriefDescriptor *a, int na, const BriefDescriptor *b, int nb, int *num_matches);
 
 #endif
