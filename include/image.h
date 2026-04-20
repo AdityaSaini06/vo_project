@@ -19,4 +19,8 @@ int image_save(const Image *image,const char *path);
 
 void image_free(Image *image);
 
+void draw_line(unsigned char *buf, int buf_width, int buf_height,
+               int r1, int c1, int r2, int c2,
+               unsigned char R, unsigned char G, unsigned char B);
+
 #endif 

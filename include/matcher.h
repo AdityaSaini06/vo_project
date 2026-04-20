@@ -17,6 +17,8 @@ typedef struct {
 
 BriefDescriptor compute_brief(const Image *image, int row, int col);
 
+int save_matches_ppm(const Image *img1, const Image *img2, const Keypoint *kps1, const Keypoint *kps2, const Match *matches, int num_matches, const char *path);
+
 Match *match_features(const BriefDescriptor *a, int na, const BriefDescriptor *b, int nb, int *num_matches);
 
 #endif

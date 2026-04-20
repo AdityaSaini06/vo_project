@@ -56,3 +56,26 @@ void image_free(Image *image){
         free(image);
     }
 }
+
+void draw_line(unsigned char *buf, int buf_width, int buf_height,
+                      int r1, int c1, int r2, int c2,
+                      unsigned char R, unsigned char G, unsigned char B) {
+    int dr = abs(r2 - r1);
+    int dc = abs(c2 - c1);
+    int sr = r1 < r2 ? 1 : -1;
+    int sc = c1 < c2 ? 1 : -1;
+    int err = dr - dc;
+
+    while(1) {
+        if(r1 >= 0 && r1 < buf_height && c1 >= 0 && c1 < buf_width) {
+            int idx = (r1 * buf_width + c1) * 3;
+            buf[idx]   = R;
+            buf[idx+1] = G;
+            buf[idx+2] = B;
+        }
+        if(r1 == r2 && c1 == c2) break;
+        int e2 = 2 * err;
+        if(e2 > -dc) { err -= dc; r1 += sr; }
+        if(e2 <  dr) { err += dr; c1 += sc; }
+    }
+}
