@@ -51,6 +51,8 @@ int main(int argc, char *argv[]) {
     matches = match_features(desc1, nms1, desc2, nms2, &num_matches);
     printf("Matches: %d\n", num_matches);
 
+    save_matches_ppm(img1, img2, kps1_nms, kps2_nms,matches, num_matches, "matches.ppm");
+
     if(num_matches < 8) {
         printf("Not enough matches\n");
         ret = 1; goto cleanup;
